@@ -1,0 +1,18 @@
+name: My First API Check
+
+# Trigger: Jab bhi aap code push karenge ya manual button dabayenge
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch: 
+
+jobs:
+  test_api:
+    runs-on: ubuntu-latest # GitHub ka server (Linux) use hoga
+
+    steps:
+      - name: Step 1 - Hello World
+        run: echo "GitHub Action is starting..."
+
+      - name: Step 2 - Check API Status
+        run: curl -I https://api1-staging.heronos.com/createUserVisit
